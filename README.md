@@ -11,7 +11,7 @@ DiskWarden is a Windows notification-area (tray) app that counts which processes
   You get a notification when a limit is exceeded. Past alerts are listed in a separate view.
 - **Cross-check:** the SSD's own SMART "Data Written" counter is shown alongside.
 - **Observe only:** it never touches any process or file. It goes online only to check this repository for updates.
-- **Languages:** English and Turkish. It follows the Windows display language by default; you can change it in Settings.
+- **Languages:** English and Turkish. By default it uses the first of them in your Windows preferred languages list (otherwise the Windows display language); you can change it in Settings.
 
 ## Installation
 
@@ -28,7 +28,7 @@ The installer:
   2. installed silently,
   3. rolled back to the previous version if it fails to start.
 
-**Requirements:** Windows 10 or 11 (64-bit), .NET Framework 4.8 (included with Windows).
+**Requirements:** Windows 10 or 11 (64-bit). Nothing else needs to be installed: DiskWarden is a single program file.
 
 ## Usage
 
@@ -44,4 +44,4 @@ The installer:
 
 ## Third-party components
 
-The SMART counter is read with LibreHardwareMonitorLib (MPL-2.0): <https://github.com/LibreHardwareMonitor/LibreHardwareMonitor>. Details are in `THIRD-PARTY-NOTICES.txt` in the installation folder.
+DiskWarden is written in Rust and includes open-source Rust libraries (mainly egui/eframe for the window and tray-icon for the notification-area icon) under the MIT, Apache-2.0 and similar permissive licenses, plus the fonts bundled with egui (SIL Open Font License and Ubuntu Font Licence). The full list with license texts is in `THIRD-PARTY-NOTICES.txt` in the installation folder.

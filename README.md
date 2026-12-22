@@ -21,7 +21,7 @@ DiskWarden is a Windows notification-area (tray) app that counts which processes
 
 The installer:
 
-- installs to `C:\App\DiskWarden`;
+- installs to `C:\Program Files\DiskWarden` (versions before 0.7.0 used `C:\App\DiskWarden`; updating moves your logs and settings automatically);
 - adds a scheduled task that starts the app in the tray when you sign in (you can turn this off in **Settings**);
 - adds an update task that checks this repository for a new release every 30 minutes. A new release is:
   1. verified with SHA256,
@@ -35,8 +35,8 @@ The installer:
 - **Window:** double-click the tray icon or open DiskWarden from the Start menu. There are four views: Processes, Folders, Watched, Alerts.
 - **Right-click a row:** set an alert limit, turn alerts off, watch a file or folder, show in Explorer.
 - **Double-click a row:** the files that process or folder wrote most.
-- **Settings:** general alert limits, start at sign-in, and language. Everything is stored in `C:\App\DiskWarden\ayar.ini`, which can also be edited by hand.
-- **Logs:** `C:\App\DiskWarden\log\` holds one CSV file per day and `uyarilar.csv` for alerts.
+- **Settings:** general alert limits, start at sign-in, and language. Everything is stored in `C:\Program Files\DiskWarden\ayar.ini`, which can also be edited by hand.
+- **Logs:** `C:\Program Files\DiskWarden\log\` holds one CSV file per day and `uyarilar.csv` for alerts.
 
 ## Uninstall
 

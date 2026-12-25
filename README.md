@@ -2,7 +2,7 @@
 
 DiskWarden is a Windows notification-area (tray) app that counts which processes and folders **actually** write to your disks. It was built to keep an eye on SSD wear and to catch software that quietly writes gigabytes while idle.
 
-- **What it shows:** how many GB each process wrote, and to which folders and files. Data is kept in 10-minute slices; you can view the last hour, 24 hours or 7 days.
+- **What it shows:** how many GB each process wrote, and to which folders and files. Closed apps stay in the list, so short-lived writers are not missed. Data is kept in 10-minute slices; you can view the last hour, 24 hours, 7 days or 30 days.
 - **Alert limits:** hourly and daily limits can be set:
   - a general limit,
   - per-process limits,
@@ -15,7 +15,7 @@ DiskWarden is a Windows notification-area (tray) app that counts which processes
 
 ## Installation
 
-1. Download `DiskWarden-Setup-x.y.z.exe` from the [latest release](../../releases/latest).
+1. Download `DiskWarden-Setup-<version>.exe` from the [latest release](../../releases/latest). Versions are the release date plus a build number, for example `2026.12.25.16`; earlier releases used 0.x numbers.
 2. Run it. It asks for administrator permission; reading disk events from the kernel requires it.
 3. If Windows SmartScreen says "Windows protected your PC", click **More info → Run anyway**. The installer is not code-signed.
 
@@ -32,10 +32,31 @@ The installer:
 
 ## Usage
 
-- **Window:** double-click the tray icon or open DiskWarden from the Start menu. There are four views: Processes, Folders, Watched, Alerts.
-- **Right-click a row:** set an alert limit, turn alerts off, watch a file or folder, show in Explorer.
-- **Double-click a row:** the files that process or folder wrote most.
-- **Settings:** general alert limits, start at sign-in, and language. Everything is stored in `C:\Program Files\DiskWarden\ayar.ini`, which can also be edited by hand.
+Open the window by double-clicking the tray icon or from the Start menu. The same steps are in the app under **About**.
+
+1. The boxes at the top show how much was written to each disk today and how fast it is being written now.
+2. The **Processes** tab shows which apps write the most; the **Folders** tab shows where.
+   - Closed apps stay in the list. A green dot marks the ones running now.
+   - Choose the period at the top right: last hour, 24 hours, 7 days or 30 days.
+   - Search with Ctrl+F.
+3. **Double-click** a row to see the files that app or folder wrote most.
+4. **Right-click** a row to:
+   - set an alert limit (*Default*, *Never alert* or *Custom limit* in GB per hour and/or per day);
+   - turn alerts off for that app;
+   - watch a file or folder.
+5. When an app writes more than the limit (default: 1 GB per hour), you get a **notification** and it is listed under **Alerts**.
+6. Closing the window keeps DiskWarden running in the tray. To quit, right-click the tray icon and choose **Exit**.
+
+- **Settings:**
+  - general alert limits;
+  - hide agent tools (compilers, git, shells, AI agents);
+  - detailed columns;
+  - language;
+  - start at sign-in;
+  - install new versions from GitHub automatically.
+
+  Everything is stored in `C:\Program Files\DiskWarden\ayar.ini`, which can also be edited by hand (Settings → Edit settings file).
+- **About and help:** version, how to use, and update status. *Check now* runs the updater immediately; *Open GitHub page* opens the releases page.
 - **Logs:** `C:\Program Files\DiskWarden\log\` holds one CSV file per day and `uyarilar.csv` for alerts.
 
 ## Uninstall
